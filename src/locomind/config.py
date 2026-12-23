@@ -14,8 +14,10 @@ class Settings(BaseModel):
 
     ollama_base_url: str = Field(default="http://localhost:11434")
     local_model: str = Field(default="qwen3:4b")
+    cloud_model: str = Field(default="gemini-2.5-flash")
     embed_model: str = Field(default="nomic-embed-text")
     llm_timeout_seconds: float = Field(default=60.0, gt=0.0)
+    local_max_retries: int = Field(default=2, ge=0)
     http_timeout_seconds: float = Field(default=10.0, gt=0.0)
     max_tool_steps: int = Field(default=5, ge=1)
     workspace_dir: Path = Field(default=Path("workspace"))
@@ -44,8 +46,10 @@ def load_settings(env_path: Path | None = None, *, use_dotenv: bool = True) -> S
     return Settings(
         ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
         local_model=os.getenv("LOCAL_MODEL", "qwen3:4b"),
+        cloud_model=os.getenv("CLOUD_MODEL", "gemini-2.5-flash"),
         embed_model=os.getenv("EMBED_MODEL", "nomic-embed-text"),
         llm_timeout_seconds=_env_float("LLM_TIMEOUT_SECONDS", 60.0),
+        local_max_retries=_env_int("LOCAL_MAX_RETRIES", 2),
         http_timeout_seconds=_env_float("HTTP_TIMEOUT_SECONDS", 10.0),
         max_tool_steps=_env_int("MAX_TOOL_STEPS", 5),
         workspace_dir=Path(os.getenv("WORKSPACE_DIR", "workspace")),

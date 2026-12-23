@@ -6,9 +6,9 @@ import httpx
 import ollama
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import tool
-from langchain_ollama import ChatOllama
 
 from locomind.config import Settings, load_settings
+from locomind.llm import FallbackLLM
 from locomind.rag.store import RagStore, format_rag_context
 from locomind.tools.files import resolve_safe_path
 
@@ -56,19 +56,15 @@ def answer_with_rag(question: str, settings: Settings) -> str:
             return "No relevant documents found in the knowledge base. Sources: []"
 
         context = format_rag_context(chunks)
-        llm = ChatOllama(
-            model=settings.local_model,
-            base_url=settings.ollama_base_url,
-            sync_client_kwargs={"timeout": settings.llm_timeout_seconds},
-        )
-        reply = llm.invoke(
+        llm = FallbackLLM.from_settings(settings)
+        res = llm.invoke_with_meta(
             [
                 SystemMessage(content=_RAG_SYSTEM_PROMPT),
                 HumanMessage(content=f"{context}\n\nQuestion: {cleaned}"),
             ]
         )
         sources = list(dict.fromkeys(c.doc_id for c in chunks))
-        return f"{reply.content}\n\nSources: {sources}"
+        return f"{res.message.content}\n\nSources: {sources}\nBackend: {res.backend}"
     except (
         OSError,
         ValueError,
@@ -76,6 +72,7 @@ def answer_with_rag(question: str, settings: Settings) -> str:
         ollama.RequestError,
         ollama.ResponseError,
         TimeoutError,
+        RuntimeError,
     ) as exc:
         return f"Error running RAG query: {exc}"
 

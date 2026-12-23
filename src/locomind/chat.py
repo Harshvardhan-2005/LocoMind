@@ -1,6 +1,8 @@
-"""Terminal chat loop powered by the LocoMind stateful LangGraph."""
+"""Terminal chat loop powered by the LocoMind stateful LangGraph with fallback."""
 
 from __future__ import annotations
+
+import logging
 
 import httpx
 import ollama
@@ -11,10 +13,10 @@ from langchain_core.messages import (
     SystemMessage,
     ToolMessage,
 )
-from langchain_ollama import ChatOllama
 
-from locomind.config import Settings, load_settings
+from locomind.config import load_settings
 from locomind.graph import build_graph
+from locomind.llm import FallbackLLM, create_local_llm
 from locomind.tools import ALL_TOOLS
 
 SYSTEM_PROMPT = (
@@ -24,25 +26,23 @@ SYSTEM_PROMPT = (
     "Answer clearly and concisely."
 )
 
-
-def create_local_llm(settings: Settings) -> ChatOllama:
-    """Build a ChatOllama client from application settings."""
-    return ChatOllama(
-        model=settings.local_model,
-        base_url=settings.ollama_base_url,
-        sync_client_kwargs={"timeout": settings.llm_timeout_seconds},
-    )
+__all__ = ["create_local_llm", "run_chat"]
 
 
 def run_chat() -> None:
     """Run an interactive terminal chat session with the LangGraph agent."""
+    logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")
     settings = load_settings()
-    llm_with_tools = create_local_llm(settings).bind_tools(ALL_TOOLS)
+    llm_with_tools = FallbackLLM.from_settings(settings, tools=ALL_TOOLS)
     app = build_graph(llm_with_tools, ALL_TOOLS, max_steps=settings.max_tool_steps)
 
     messages: list[BaseMessage] = [SystemMessage(content=SYSTEM_PROMPT)]
     tool_names = [t.name for t in ALL_TOOLS]
-    print(f"LocoMind M5 Chat ({settings.local_model}, tools: {tool_names}).")
+    cloud_label = settings.cloud_model if settings.google_api_key else "disabled"
+    print(
+        f"LocoMind M6 Chat (local: {settings.local_model}, "
+        f"fallback: {cloud_label}, tools: {tool_names})."
+    )
     print("Type 'exit' or 'quit' to stop.")
 
     while True:
@@ -61,7 +61,7 @@ def run_chat() -> None:
         prior_count = len(messages)
         messages.append(HumanMessage(content=user_text))
         try:
-            result = app.invoke({"messages": messages, "steps": 0})
+            result = app.invoke({"messages": messages, "steps": 0, "backend": ""})
         except (
             httpx.HTTPError,
             ollama.RequestError,
@@ -69,6 +69,7 @@ def run_chat() -> None:
             OSError,
             TimeoutError,
             TypeError,
+            RuntimeError,
         ) as exc:
             print(f"\nError: {exc}")
             messages.pop()
@@ -82,14 +83,15 @@ def run_chat() -> None:
             elif isinstance(msg, ToolMessage) and msg.status == "error":
                 print(f"[tool-error] {msg.name}: {msg.content}")
 
+        backend = result.get("backend", "unknown")
         last_msg = messages[-1]
         if isinstance(last_msg, AIMessage) and last_msg.tool_calls and not last_msg.content:
             print(
-                f"\nAssistant: Stopped after {settings.max_tool_steps} tool steps "
-                "without a final answer."
+                f"\nAssistant ({backend}): Stopped after {settings.max_tool_steps} "
+                "tool steps without a final answer."
             )
         else:
-            print(f"\nAssistant: {last_msg.content}")
+            print(f"\nAssistant ({backend}): {last_msg.content}")
 
 
 if __name__ == "__main__":
