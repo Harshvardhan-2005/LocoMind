@@ -16,6 +16,7 @@ class Settings(BaseModel):
     local_model: str = Field(default="qwen3:4b")
     embed_model: str = Field(default="nomic-embed-text")
     llm_timeout_seconds: float = Field(default=60.0, gt=0.0)
+    max_tool_steps: int = Field(default=5, ge=1)
     google_api_key: str | None = Field(default=None, repr=False)
 
 
@@ -26,11 +27,14 @@ def load_settings(env_path: Path | None = None, *, use_dotenv: bool = True) -> S
 
     timeout_raw = os.getenv("LLM_TIMEOUT_SECONDS")
     timeout = float(timeout_raw) if timeout_raw is not None else 60.0
+    max_steps_raw = os.getenv("MAX_TOOL_STEPS")
+    max_steps = int(max_steps_raw) if max_steps_raw is not None else 5
 
     return Settings(
         ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
         local_model=os.getenv("LOCAL_MODEL", "qwen3:4b"),
         embed_model=os.getenv("EMBED_MODEL", "nomic-embed-text"),
         llm_timeout_seconds=timeout,
+        max_tool_steps=max_steps,
         google_api_key=os.getenv("GOOGLE_API_KEY") or None,
     )
