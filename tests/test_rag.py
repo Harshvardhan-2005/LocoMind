@@ -70,3 +70,19 @@ def test_rag_store_ingest_and_retrieve(tmp_path: Path) -> None:
     ctx = format_rag_context(chunks)
     assert "Untrusted Document Context" in ctx
     assert "[source: doc_langgraph]" in ctx
+
+
+def test_rag_store_reingest_deletes_stale_chunks(tmp_path: Path) -> None:
+    store = RagStore(
+        chroma_dir=tmp_path / "chroma",
+        embeddings=FakeEmbeddings(),
+        chunk_size=50,
+        chunk_overlap=10,
+    )
+    first_count = store.ingest_text("doc_1", "A" * 160)
+    assert first_count > 1
+    assert store.count() == first_count
+
+    second_count = store.ingest_text("doc_1", "Short text.")
+    assert second_count == 1
+    assert store.count() == 1

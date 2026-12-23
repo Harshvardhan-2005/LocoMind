@@ -8,6 +8,9 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "chromadb>=1.5.9",
+    "ddgs>=9.16.1",
+    "httpx>=0.29.0",
     "langchain-ollama",
     "pydantic",
     "python-dotenv",
@@ -22,3 +25,7 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

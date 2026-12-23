@@ -1,0 +1,24 @@
+{
+  "source": "English Wikipedia (MediaWiki API: prop=extracts)",
+  "license": "CC BY-SA 4.0",
+  "categories": [
+    "Category:Computer_science",
+    "Category:Machine_learning",
+    "Category:Databases",
+    "Category:Operating_systems",
+    "Category:Computer_networks",
+    "Category:Algorithms",
+    "Category:Data_structures",
+    "Category:Software_engineering",
+    "Category:Cryptography",
+    "Category:Artificial_intelligence",
+    "Category:Programming_languages",
+    "Category:Distributed_computing",
+    "Category:Computer_architecture",
+    "Category:Information_retrieval",
+    "Category:Compilers"
+  ],
+  "document_count": 1100,
+  "min_chars": 300,
+  "built_at_utc": "2026-12-23T15:40:47.981237+00:00"
+}

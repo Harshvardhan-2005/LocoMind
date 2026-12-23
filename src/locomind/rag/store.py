@@ -101,6 +101,7 @@ class RagStore:
             chunk_size=self._chunk_size,
             chunk_overlap=self._chunk_overlap,
         )
+        self._collection.delete(where={"doc_id": doc_id})
         if not chunks:
             return 0
 
@@ -118,6 +119,52 @@ class RagStore:
             metadatas=metadatas,
         )
         return len(chunks)
+
+    def ingest_batch(
+        self,
+        items: list[tuple[str, str, dict[str, str]]],
+        *,
+        chunk_batch_size: int = 32,
+    ) -> int:
+        """Chunk and embed multiple documents in bounded batches."""
+        pending_ids: list[str] = []
+        pending_texts: list[str] = []
+        pending_metas: list[dict[str, str | int]] = []
+        total_chunks = 0
+
+        def _flush() -> None:
+            if not pending_ids:
+                return
+            vectors = self._embeddings.embed_documents(pending_texts)
+            self._collection.upsert(
+                ids=pending_ids,
+                embeddings=vectors,
+                documents=pending_texts,
+                metadatas=pending_metas,
+            )
+            pending_ids.clear()
+            pending_texts.clear()
+            pending_metas.clear()
+
+        for doc_id, text, metadata in items:
+            chunks = chunk_text(
+                text,
+                chunk_size=self._chunk_size,
+                chunk_overlap=self._chunk_overlap,
+            )
+            if not chunks:
+                continue
+            base_meta = dict(metadata)
+            for idx, chunk in enumerate(chunks):
+                pending_ids.append(f"{doc_id}::chunk_{idx}")
+                pending_texts.append(chunk)
+                pending_metas.append({**base_meta, "doc_id": doc_id, "chunk_index": idx})
+                total_chunks += 1
+                if len(pending_ids) >= chunk_batch_size:
+                    _flush()
+
+        _flush()
+        return total_chunks
 
     def retrieve(self, question: str, *, top_k: int = 4) -> list[RetrievedChunk]:
         """Embed question and return the top_k most similar chunks."""
