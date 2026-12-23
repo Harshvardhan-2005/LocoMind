@@ -1,0 +1,40 @@
+{"id": "wx_01", "question": "What is the current weather in Delhi?", "expected_tool": "get_weather"}
+{"id": "wx_02", "question": "What is the current weather in Mumbai?", "expected_tool": "get_weather"}
+{"id": "wx_03", "question": "What is the current weather in Bengaluru?", "expected_tool": "get_weather"}
+{"id": "wx_04", "question": "What is the current weather in Chennai?", "expected_tool": "get_weather"}
+{"id": "wx_05", "question": "What is the current weather in Kolkata?", "expected_tool": "get_weather"}
+{"id": "wx_06", "question": "What is the current weather in Hyderabad?", "expected_tool": "get_weather"}
+{"id": "wx_07", "question": "What is the current weather in Pune?", "expected_tool": "get_weather"}
+{"id": "wx_08", "question": "What is the current weather in Jaipur?", "expected_tool": "get_weather"}
+{"id": "wx_09", "question": "What is the current weather in London?", "expected_tool": "get_weather"}
+{"id": "wx_10", "question": "What is the current weather in Tokyo?", "expected_tool": "get_weather"}
+{"id": "wx_11", "question": "What is the current weather in New York?", "expected_tool": "get_weather"}
+{"id": "wx_12", "question": "What is the current weather in Paris?", "expected_tool": "get_weather"}
+{"id": "wx_13", "question": "What is the current weather in Berlin?", "expected_tool": "get_weather"}
+{"id": "wx_14", "question": "What is the current weather in Singapore?", "expected_tool": "get_weather"}
+{"id": "wx_15", "question": "What is the current weather in Sydney?", "expected_tool": "get_weather"}
+{"id": "wx_16", "question": "What is the current weather in Toronto?", "expected_tool": "get_weather"}
+{"id": "wx_17", "question": "What is the current weather in Dubai?", "expected_tool": "get_weather"}
+{"id": "wx_18", "question": "What is the current weather in Seoul?", "expected_tool": "get_weather"}
+{"id": "wx_19", "question": "What is the current weather in Bangkok?", "expected_tool": "get_weather"}
+{"id": "wx_20", "question": "What is the current weather in Amsterdam?", "expected_tool": "get_weather"}
+{"id": "ws_01", "question": "Who is the current Prime Minister of India?", "expected_tool": "web_search"}
+{"id": "ws_02", "question": "What is the latest stable Python release version?", "expected_tool": "web_search"}
+{"id": "ws_03", "question": "Who won the ICC Men T20 World Cup 2024?", "expected_tool": "web_search"}
+{"id": "ws_04", "question": "What is the current price of Bitcoin in USD?", "expected_tool": "web_search"}
+{"id": "ws_05", "question": "Who is the current CEO of Google?", "expected_tool": "web_search"}
+{"id": "ws_06", "question": "What is LangGraph used for in AI agents?", "expected_tool": "web_search"}
+{"id": "ws_07", "question": "When was Open-Meteo weather API launched?", "expected_tool": "web_search"}
+{"id": "ws_08", "question": "What is the latest version of LangChain?", "expected_tool": "web_search"}
+{"id": "ws_09", "question": "Who won the Nobel Prize in Physics 2024?", "expected_tool": "web_search"}
+{"id": "ws_10", "question": "What is the capital of Australia?", "expected_tool": "web_search"}
+{"id": "ws_11", "question": "Who is the current President of the United States?", "expected_tool": "web_search"}
+{"id": "ws_12", "question": "What is Ollama used for?", "expected_tool": "web_search"}
+{"id": "ws_13", "question": "What is ChromaDB in vector databases?", "expected_tool": "web_search"}
+{"id": "ws_14", "question": "Who won the UEFA Euro 2024?", "expected_tool": "web_search"}
+{"id": "ws_15", "question": "What is the population of Tokyo?", "expected_tool": "web_search"}
+{"id": "ws_16", "question": "What is the latest MacBook Pro chip?", "expected_tool": "web_search"}
+{"id": "ws_17", "question": "Who founded DuckDuckGo?", "expected_tool": "web_search"}
+{"id": "ws_18", "question": "What is the current repo rate of RBI?", "expected_tool": "web_search"}
+{"id": "ws_19", "question": "What is Gemini 2.5 Flash?", "expected_tool": "web_search"}
+{"id": "ws_20", "question": "When was Python 3.13 released?", "expected_tool": "web_search"}

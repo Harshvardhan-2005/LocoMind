@@ -1,0 +1,105 @@
+{"id": "rag_001", "question": "What is Factorization of polynomials over finite fields in computer science?", "expected_doc_id": "wiki_30059275", "title": "Factorization of polynomials over finite fields"}
+{"id": "rag_002", "question": "Explain Hyperparameter optimization briefly.", "expected_doc_id": "wiki_54361643", "title": "Hyperparameter optimization"}
+{"id": "rag_003", "question": "What does Algorithmic bias refer to?", "expected_doc_id": "wiki_55817338", "title": "Algorithmic bias"}
+{"id": "rag_004", "question": "Give an overview of Tropical cryptography.", "expected_doc_id": "wiki_57414658", "title": "Tropical cryptography"}
+{"id": "rag_005", "question": "What is Lossless join decomposition in computer science?", "expected_doc_id": "wiki_31384436", "title": "Lossless join decomposition"}
+{"id": "rag_006", "question": "Explain Document-oriented database briefly.", "expected_doc_id": "wiki_15002414", "title": "Document-oriented database"}
+{"id": "rag_007", "question": "What does Data administration refer to?", "expected_doc_id": "wiki_11658036", "title": "Data administration"}
+{"id": "rag_008", "question": "Give an overview of Local case-control sampling.", "expected_doc_id": "wiki_46963137", "title": "Local case-control sampling"}
+{"id": "rag_009", "question": "What is Artificial intelligence in computer science?", "expected_doc_id": "wiki_1164", "title": "Artificial intelligence"}
+{"id": "rag_010", "question": "Explain Google Colab briefly.", "expected_doc_id": "wiki_67899364", "title": "Google Colab"}
+{"id": "rag_011", "question": "What does Non-physical true random number generator refer to?", "expected_doc_id": "wiki_77706911", "title": "Non-physical true random number generator"}
+{"id": "rag_012", "question": "Give an overview of Transparent decryption.", "expected_doc_id": "wiki_77749448", "title": "Transparent decryption"}
+{"id": "rag_013", "question": "What is Nouvelle AI in computer science?", "expected_doc_id": "wiki_11298926", "title": "Nouvelle AI"}
+{"id": "rag_014", "question": "Explain Mobile DevOps briefly.", "expected_doc_id": "wiki_76450769", "title": "Mobile DevOps"}
+{"id": "rag_015", "question": "What does Feature engineering refer to?", "expected_doc_id": "wiki_46207323", "title": "Feature engineering"}
+{"id": "rag_016", "question": "Give an overview of Batch cryptography.", "expected_doc_id": "wiki_43092670", "title": "Batch cryptography"}
+{"id": "rag_017", "question": "What is EdgeRank in computer science?", "expected_doc_id": "wiki_38090349", "title": "EdgeRank"}
+{"id": "rag_018", "question": "Explain Artificial intelligence in hiring briefly.", "expected_doc_id": "wiki_66026469", "title": "Artificial intelligence in hiring"}
+{"id": "rag_019", "question": "What does Outline of machine learning refer to?", "expected_doc_id": "wiki_53587467", "title": "Outline of machine learning"}
+{"id": "rag_020", "question": "Give an overview of Flow-based generative model.", "expected_doc_id": "wiki_67064736", "title": "Flow-based generative model"}
+{"id": "rag_021", "question": "What is Connection string in computer science?", "expected_doc_id": "wiki_11519324", "title": "Connection string"}
+{"id": "rag_022", "question": "Explain Database design briefly.", "expected_doc_id": "wiki_1040387", "title": "Database design"}
+{"id": "rag_023", "question": "What does Compressed data structure refer to?", "expected_doc_id": "wiki_24757213", "title": "Compressed data structure"}
+{"id": "rag_024", "question": "Give an overview of Ciphertext expansion.", "expected_doc_id": "wiki_2467473", "title": "Ciphertext expansion"}
+{"id": "rag_025", "question": "What is AlphaChip in computer science?", "expected_doc_id": "wiki_80616342", "title": "AlphaChip"}
+{"id": "rag_026", "question": "Explain Software design briefly.", "expected_doc_id": "wiki_223325", "title": "Software design"}
+{"id": "rag_027", "question": "What does Central Equipment Identity Register refer to?", "expected_doc_id": "wiki_10733467", "title": "Central Equipment Identity Register"}
+{"id": "rag_028", "question": "Give an overview of Security through obscurity.", "expected_doc_id": "wiki_29087", "title": "Security through obscurity"}
+{"id": "rag_029", "question": "What is Harvest now, decrypt later in computer science?", "expected_doc_id": "wiki_73504338", "title": "Harvest now, decrypt later"}
+{"id": "rag_030", "question": "Explain RSA Award for Excellence in Mathematics briefly.", "expected_doc_id": "wiki_58957288", "title": "RSA Award for Excellence in Mathematics"}
+{"id": "rag_031", "question": "What does EXAPT refer to?", "expected_doc_id": "wiki_51684378", "title": "EXAPT"}
+{"id": "rag_032", "question": "Give an overview of Digital duty of care in Australia.", "expected_doc_id": "wiki_84182453", "title": "Digital duty of care in Australia"}
+{"id": "rag_033", "question": "What is CrocBITE in computer science?", "expected_doc_id": "wiki_50675732", "title": "CrocBITE"}
+{"id": "rag_034", "question": "Explain Least-squares spectral analysis briefly.", "expected_doc_id": "wiki_13609399", "title": "Least-squares spectral analysis"}
+{"id": "rag_035", "question": "What does BREACH refer to?", "expected_doc_id": "wiki_40351757", "title": "BREACH"}
+{"id": "rag_036", "question": "Give an overview of Materialized view.", "expected_doc_id": "wiki_4032622", "title": "Materialized view"}
+{"id": "rag_037", "question": "What is Case-based reasoning in computer science?", "expected_doc_id": "wiki_170333", "title": "Case-based reasoning"}
+{"id": "rag_038", "question": "Explain Knowledge cutoff briefly.", "expected_doc_id": "wiki_80445288", "title": "Knowledge cutoff"}
+{"id": "rag_039", "question": "What does Dekker's algorithm refer to?", "expected_doc_id": "wiki_36826", "title": "Dekker's algorithm"}
+{"id": "rag_040", "question": "Give an overview of AI infrastructure.", "expected_doc_id": "wiki_83667986", "title": "AI infrastructure"}
+{"id": "rag_041", "question": "What is Biohybrid system in computer science?", "expected_doc_id": "wiki_79857712", "title": "Biohybrid system"}
+{"id": "rag_042", "question": "Explain Multi-task learning briefly.", "expected_doc_id": "wiki_938663", "title": "Multi-task learning"}
+{"id": "rag_043", "question": "What does Protocol composition logic refer to?", "expected_doc_id": "wiki_24649771", "title": "Protocol composition logic"}
+{"id": "rag_044", "question": "Give an overview of DARSIMCO.", "expected_doc_id": "wiki_57980375", "title": "DARSIMCO"}
+{"id": "rag_045", "question": "What is Center for Resilient Networks and Applications in computer science?", "expected_doc_id": "wiki_66885303", "title": "Center for Resilient Networks and Applications"}
+{"id": "rag_046", "question": "Explain AppleScript briefly.", "expected_doc_id": "wiki_88392", "title": "AppleScript"}
+{"id": "rag_047", "question": "What does Mode collapse refer to?", "expected_doc_id": "wiki_78998190", "title": "Mode collapse"}
+{"id": "rag_048", "question": "Give an overview of Commitment ordering.", "expected_doc_id": "wiki_4379212", "title": "Commitment ordering"}
+{"id": "rag_049", "question": "What is Agent experience in computer science?", "expected_doc_id": "wiki_84115475", "title": "Agent experience"}
+{"id": "rag_050", "question": "Explain Air Force Network briefly.", "expected_doc_id": "wiki_28958727", "title": "Air Force Network"}
+{"id": "rag_051", "question": "What does FX-87 refer to?", "expected_doc_id": "wiki_17139", "title": "FX-87"}
+{"id": "rag_052", "question": "Give an overview of Fitness approximation.", "expected_doc_id": "wiki_22142854", "title": "Fitness approximation"}
+{"id": "rag_053", "question": "What is Reverse proxy in computer science?", "expected_doc_id": "wiki_1605322", "title": "Reverse proxy"}
+{"id": "rag_054", "question": "Explain Generalized additive model for location, scale and shape briefly.", "expected_doc_id": "wiki_27406611", "title": "Generalized additive model for location, scale and shape"}
+{"id": "rag_055", "question": "What does IWARP refer to?", "expected_doc_id": "wiki_7481025", "title": "IWARP"}
+{"id": "rag_056", "question": "Give an overview of Goa AI Mission 2027.", "expected_doc_id": "wiki_82735745", "title": "Goa AI Mission 2027"}
+{"id": "rag_057", "question": "What is Defence Information Infrastructure in computer science?", "expected_doc_id": "wiki_3110383", "title": "Defence Information Infrastructure"}
+{"id": "rag_058", "question": "Explain Communications security briefly.", "expected_doc_id": "wiki_40922", "title": "Communications security"}
+{"id": "rag_059", "question": "What does IPUMS refer to?", "expected_doc_id": "wiki_1246562", "title": "IPUMS"}
+{"id": "rag_060", "question": "Give an overview of Bongard problem.", "expected_doc_id": "wiki_1191936", "title": "Bongard problem"}
+{"id": "rag_061", "question": "What is Bayesian regret in computer science?", "expected_doc_id": "wiki_8529968", "title": "Bayesian regret"}
+{"id": "rag_062", "question": "Explain Strong secrecy briefly.", "expected_doc_id": "wiki_9874039", "title": "Strong secrecy"}
+{"id": "rag_063", "question": "What does Newest vertex bisection refer to?", "expected_doc_id": "wiki_59538271", "title": "Newest vertex bisection"}
+{"id": "rag_064", "question": "Give an overview of Empirical software engineering.", "expected_doc_id": "wiki_13307469", "title": "Empirical software engineering"}
+{"id": "rag_065", "question": "What is Knowledge graph embedding in computer science?", "expected_doc_id": "wiki_67944487", "title": "Knowledge graph embedding"}
+{"id": "rag_066", "question": "Explain Out-of-band control briefly.", "expected_doc_id": "wiki_13698301", "title": "Out-of-band control"}
+{"id": "rag_067", "question": "What does Empirical dynamic modeling refer to?", "expected_doc_id": "wiki_69664162", "title": "Empirical dynamic modeling"}
+{"id": "rag_068", "question": "Give an overview of SEMAT.", "expected_doc_id": "wiki_25451462", "title": "SEMAT"}
+{"id": "rag_069", "question": "What is Result set in computer science?", "expected_doc_id": "wiki_718450", "title": "Result set"}
+{"id": "rag_070", "question": "Explain Data Science and Predictive Analytics briefly.", "expected_doc_id": "wiki_66414222", "title": "Data Science and Predictive Analytics"}
+{"id": "rag_071", "question": "What does Direct Anonymous Attestation refer to?", "expected_doc_id": "wiki_18347128", "title": "Direct Anonymous Attestation"}
+{"id": "rag_072", "question": "Give an overview of Cryptographic bill of materials.", "expected_doc_id": "wiki_81423330", "title": "Cryptographic bill of materials"}
+{"id": "rag_073", "question": "What is Multi-agent system in computer science?", "expected_doc_id": "wiki_938833", "title": "Multi-agent system"}
+{"id": "rag_074", "question": "Explain Intelligent decision support system briefly.", "expected_doc_id": "wiki_16070200", "title": "Intelligent decision support system"}
+{"id": "rag_075", "question": "What does Internet refer to?", "expected_doc_id": "wiki_14539", "title": "Internet"}
+{"id": "rag_076", "question": "Give an overview of Tertiary review.", "expected_doc_id": "wiki_70572808", "title": "Tertiary review"}
+{"id": "rag_077", "question": "What is Prompt engineering in computer science?", "expected_doc_id": "wiki_69071767", "title": "Prompt engineering"}
+{"id": "rag_078", "question": "Explain S/MIME briefly.", "expected_doc_id": "wiki_593737", "title": "S/MIME"}
+{"id": "rag_079", "question": "What does Differentially private stochastic gradient descent refer to?", "expected_doc_id": "wiki_83503300", "title": "Differentially private stochastic gradient descent"}
+{"id": "rag_080", "question": "Give an overview of Bias\u2013variance tradeoff.", "expected_doc_id": "wiki_40678189", "title": "Bias\u2013variance tradeoff"}
+{"id": "rag_081", "question": "What is Knapsack cryptosystems in computer science?", "expected_doc_id": "wiki_43348895", "title": "Knapsack cryptosystems"}
+{"id": "rag_082", "question": "Explain Data redundancy briefly.", "expected_doc_id": "wiki_5380838", "title": "Data redundancy"}
+{"id": "rag_083", "question": "What does AI scribe refer to?", "expected_doc_id": "wiki_78591596", "title": "AI scribe"}
+{"id": "rag_084", "question": "Give an overview of Prepared statement.", "expected_doc_id": "wiki_33211278", "title": "Prepared statement"}
+{"id": "rag_085", "question": "What is Empirical risk minimization in computer science?", "expected_doc_id": "wiki_1455062", "title": "Empirical risk minimization"}
+{"id": "rag_086", "question": "Explain Human\u2013AI interaction briefly.", "expected_doc_id": "wiki_81558195", "title": "Human\u2013AI interaction"}
+{"id": "rag_087", "question": "What does Clojure refer to?", "expected_doc_id": "wiki_16561990", "title": "Clojure"}
+{"id": "rag_088", "question": "Give an overview of Knowledge-based recommender system.", "expected_doc_id": "wiki_43274058", "title": "Knowledge-based recommender system"}
+{"id": "rag_089", "question": "What is Glossary of artificial intelligence in computer science?", "expected_doc_id": "wiki_50336055", "title": "Glossary of artificial intelligence"}
+{"id": "rag_090", "question": "Explain Principle of rationality briefly.", "expected_doc_id": "wiki_637434", "title": "Principle of rationality"}
+{"id": "rag_091", "question": "What does Schema-agnostic databases refer to?", "expected_doc_id": "wiki_51295111", "title": "Schema-agnostic databases"}
+{"id": "rag_092", "question": "Give an overview of Magic state distillation.", "expected_doc_id": "wiki_61982153", "title": "Magic state distillation"}
+{"id": "rag_093", "question": "What is Encryption in computer science?", "expected_doc_id": "wiki_10294", "title": "Encryption"}
+{"id": "rag_094", "question": "Explain Embodied cognitive science briefly.", "expected_doc_id": "wiki_6338699", "title": "Embodied cognitive science"}
+{"id": "rag_095", "question": "What does Intranet refer to?", "expected_doc_id": "wiki_37481", "title": "Intranet"}
+{"id": "rag_096", "question": "Give an overview of Multiple instance learning.", "expected_doc_id": "wiki_48841414", "title": "Multiple instance learning"}
+{"id": "rag_097", "question": "What is NRENum.net in computer science?", "expected_doc_id": "wiki_40648488", "title": "NRENum.net"}
+{"id": "rag_098", "question": "Explain Government Secure Intranet briefly.", "expected_doc_id": "wiki_9131073", "title": "Government Secure Intranet"}
+{"id": "rag_099", "question": "What does Representation collapse refer to?", "expected_doc_id": "wiki_83051736", "title": "Representation collapse"}
+{"id": "rag_100", "question": "Give an overview of Messaging Layer Security.", "expected_doc_id": "wiki_59205557", "title": "Messaging Layer Security"}
+{"id": "rag_101", "question": "What is International Road Traffic and Accident Database in computer science?", "expected_doc_id": "wiki_3867126", "title": "International Road Traffic and Accident Database"}
+{"id": "rag_102", "question": "Explain Programming language briefly.", "expected_doc_id": "wiki_23015", "title": "Programming language"}
+{"id": "rag_103", "question": "What does Passphrase refer to?", "expected_doc_id": "wiki_152420", "title": "Passphrase"}
+{"id": "rag_104", "question": "Give an overview of Hardware-based encryption.", "expected_doc_id": "wiki_56358777", "title": "Hardware-based encryption"}
+{"id": "rag_105", "question": "What is Document classification in computer science?", "expected_doc_id": "wiki_1331441", "title": "Document classification"}

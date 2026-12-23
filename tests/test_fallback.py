@@ -9,7 +9,7 @@ import httpx
 import pytest
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 
-from locomind.llm import FallbackLLM
+from locomind.llm import FallbackLLM, extract_text
 
 
 class ScriptedLLM:
@@ -121,3 +121,9 @@ def test_fallback_raises_when_cloud_missing() -> None:
 
     with pytest.raises(RuntimeError, match="GOOGLE_API_KEY"):
         llm.invoke_with_meta([HumanMessage(content="Hi")])
+
+
+def test_extract_text_handles_str_and_content_blocks() -> None:
+    assert extract_text("hello") == "hello"
+    assert extract_text([{"type": "text", "text": "Four."}]) == "Four."
+    assert extract_text(None) == ""

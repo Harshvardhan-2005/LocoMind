@@ -191,3 +191,18 @@ class FallbackLLM:
     def invoke(self, messages: list[BaseMessage], **kwargs: Any) -> AIMessage:
         """LangChain-compatible invoke() returning only the AIMessage."""
         return self.invoke_with_meta(messages).message
+
+
+def extract_text(content: str | list[Any] | None) -> str:
+    """Normalize string or multimodal content-block lists into plain text."""
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content
+    parts: list[str] = []
+    for block in content:
+        if isinstance(block, str):
+            parts.append(block)
+        elif isinstance(block, dict) and block.get("type") == "text":
+            parts.append(str(block.get("text", "")))
+    return "\n".join(p for p in parts if p).strip()

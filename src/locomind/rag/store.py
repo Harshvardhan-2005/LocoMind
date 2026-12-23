@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Protocol
 
@@ -167,15 +168,16 @@ class RagStore:
         return total_chunks
 
     def retrieve(self, question: str, *, top_k: int = 4) -> list[RetrievedChunk]:
-        """Embed question and return the top_k most similar chunks."""
+        """Embed question, fetch candidates, and hybrid-rerank by vector + lexical overlap."""
         total = self._collection.count()
         if total == 0:
             return []
 
+        candidate_k = min(max(top_k * 6, 24), total)
         query_vec = self._embeddings.embed_query(question)
         raw = self._collection.query(
             query_embeddings=[query_vec],
-            n_results=min(top_k, total),
+            n_results=candidate_k,
             include=["documents", "metadatas", "distances"],
         )
 
@@ -184,18 +186,49 @@ class RagStore:
         metas = (raw.get("metadatas") or [[]])[0]
         dists = (raw.get("distances") or [[]])[0]
 
-        results: list[RetrievedChunk] = []
+        query_tokens = {
+            tok
+            for tok in re.findall(r"[a-z0-9]+", question.lower())
+            if len(tok) >= 3
+            and tok not in {"what", "explain", "briefly", "give", "overview", "does", "refer"}
+        }
+
+        scored: list[tuple[float, RetrievedChunk]] = []
         for chunk_id, doc_text, meta, dist in zip(ids, docs, metas, dists, strict=True):
-            doc_id = str((meta or {}).get("doc_id", chunk_id))
-            results.append(
-                RetrievedChunk(
-                    doc_id=doc_id,
-                    chunk_id=str(chunk_id),
-                    text=str(doc_text),
-                    distance=float(dist),
+            meta_dict = meta or {}
+            doc_id = str(meta_dict.get("doc_id", chunk_id))
+            title = str(meta_dict.get("title", "")).lower()
+            text_lower = str(doc_text).lower()
+
+            semantic_score = 1.0 / (1.0 + max(0.0, float(dist)))
+            lexical_bonus = 0.0
+            if query_tokens:
+                text_hits = sum(1 for tok in query_tokens if tok in text_lower)
+                title_hits = sum(1 for tok in query_tokens if tok in title)
+                lexical_bonus = 0.25 * (text_hits / len(query_tokens)) + 0.35 * (
+                    title_hits / len(query_tokens)
                 )
+
+            chunk = RetrievedChunk(
+                doc_id=doc_id,
+                chunk_id=str(chunk_id),
+                text=str(doc_text),
+                distance=float(dist),
             )
-        return results
+            scored.append((semantic_score + lexical_bonus, chunk))
+
+        scored.sort(key=lambda pair: pair[0], reverse=True)
+
+        deduped: list[RetrievedChunk] = []
+        seen_docs: set[str] = set()
+        for _, chunk in scored:
+            if chunk.doc_id in seen_docs:
+                continue
+            seen_docs.add(chunk.doc_id)
+            deduped.append(chunk)
+            if len(deduped) >= top_k:
+                break
+        return deduped
 
 
 def format_rag_context(chunks: list[RetrievedChunk]) -> str:

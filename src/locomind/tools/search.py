@@ -23,7 +23,7 @@ def search_duckduckgo(
             {
                 "title": str(item.get("title", "")).strip(),
                 "link": str(item.get("href", "")).strip(),
-                "snippet": str(item.get("body", "")).strip(),
+                "snippet": str(item.get("body", "")).strip()[:280],
             }
         )
     return results
